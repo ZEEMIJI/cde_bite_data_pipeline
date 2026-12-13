@@ -22,7 +22,7 @@ SHEETS = {
 
 
 def clean_column_name(column_name):
-    # lowercase, trim, and turn spaces/symbols into underscores
+    # lowercase, trim, and turn spaces/symbols if any into underscores
     # only the headers, the values stay exactly as they are in the sheet
     column_name = column_name.strip().lower()
     return re.sub(r"[^a-z0-9]+", "_", column_name).strip("_")

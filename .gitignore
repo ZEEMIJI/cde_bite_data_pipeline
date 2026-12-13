@@ -6,4 +6,3 @@ __pycache__/
 *.tfstate.*
 *.tfvars
 *.json
-.env
