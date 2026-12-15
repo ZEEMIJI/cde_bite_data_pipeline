@@ -10,6 +10,7 @@ dependencies = [
     "databricks>=1.31.0",
     "databricks-sdk>=0.175.0",
     "databricks-sql-connector>=4.11.0",
+    "dbt-databricks>=1.5.1",
     "gspread>=6.2.1",
     "pandas>=3.1.2",
     "psycopg2-binary>=2.9.13",
@@ -24,3 +25,8 @@ capstone-project = "capstone_project:main"
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv.workspace]
+members = [
+    "MODELLING",
+]

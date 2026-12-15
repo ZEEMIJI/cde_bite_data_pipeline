@@ -29,20 +29,3 @@ def check_schemas(prefix):
             print(f"  {len(files)} files, e.g. {files[0]}")
             print(f"  columns: {columns}")
 
-if __name__ == "__main__":
-    table_prefixes = [
-        "raw/supabase/users/",
-        "raw/supabase/restaurants/",
-        "raw/supabase/couriers/",
-        "raw/supabase/orders/",
-        "raw/supabase/order_items/",
-        "raw/supabase/payments/",
-        "raw/gsheets/courier_shift_incentives/",
-        "raw/gsheets/marketing_campaigns_promos/",
-        "raw/gsheets/restaurant_commission_contracts/",
-        "raw/gsheets/support_refunds_disputes/",
-        "raw/s3_events/app_events/",
-        "raw/s3_events/driver_gps_pings/",
-    ]
-    for table_prefix in table_prefixes:
-        check_schemas(table_prefix)

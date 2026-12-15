@@ -1,0 +1,90 @@
+[0m20:06:36.797327 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1076f8da0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1105e88c0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1105e8530>]}
+
+
+============================== 20:06:36.818267 | 18dbb086-4956-45c0-9462-cc53ad1097ed ==============================
+[0m20:06:36.818267 [info ] [MainThread]: Running with dbt=1.12.7
+[0m20:06:36.818633 [debug] [MainThread]: running dbt with arguments {'introspect': 'True', 'invocation_command': 'dbt init', 'log_cache_events': 'False', 'fail_fast': 'False', 'debug': 'False', 'static_parser': 'True', 'warn_error': 'None', 'log_format': 'default', 'version_check': 'True', 'indirect_selection': 'eager', 'cache_selected_only': 'False', 'profiles_dir': '/Users/olaoyezainab/.dbt', 'empty': 'None', 'no_print': 'None', 'log_path': 'logs', 'write_json': 'True', 'partial_parse': 'True', 'use_colors': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'hints_enabled': 'True', 'quiet': 'False', 'target_path': 'None', 'use_experimental_parser': 'False', 'maximum_seed_size_mib': '1', 'send_anonymous_usage_stats': 'True', 'printer_width': '80'}
+[0m20:06:42.093602 [debug] [MainThread]: Starter project path: /Users/olaoyezainab/Desktop/CDE_Bootcamp/CAPSTONE-PROJECT/MODELLING/.venv-dbt/lib/python3.12/site-packages/dbt/include/starter_project
+[0m20:06:42.103762 [info ] [MainThread]: Setting up your profile.
+[0m20:06:46.835230 [debug] [MainThread]: Spark adapter: Setting pyhive.hive logging to ERROR
+[0m20:06:46.835684 [debug] [MainThread]: Spark adapter: Setting thrift.transport logging to ERROR
+[0m20:06:46.835855 [debug] [MainThread]: Spark adapter: Setting thrift.protocol logging to ERROR
+[0m20:09:56.561272 [info ] [MainThread]: Profile capstone written to /Users/olaoyezainab/.dbt/profiles.yml using target's profile_template.yml and your supplied values.
+[0m20:09:56.575740 [info ] [MainThread]: Running dbt debug to validate the project...
+[0m20:09:56.577039 [info ] [MainThread]: dbt version: 1.12.7
+[0m20:09:56.577588 [info ] [MainThread]: python version: 3.12.15
+[0m20:09:56.578039 [info ] [MainThread]: python path: /Users/olaoyezainab/Desktop/CDE_Bootcamp/CAPSTONE-PROJECT/MODELLING/.venv-dbt/bin/python
+[0m20:09:56.578512 [info ] [MainThread]: os info: macOS-15.3-arm64-arm-64bit
+[0m20:09:56.638505 [info ] [MainThread]: Using profiles dir at /Users/olaoyezainab/.dbt
+[0m20:09:56.638927 [info ] [MainThread]: Using profiles.yml file at /Users/olaoyezainab/.dbt/profiles.yml
+[0m20:09:56.639159 [info ] [MainThread]: Using dbt_project.yml file at /Users/olaoyezainab/Desktop/CDE_Bootcamp/CAPSTONE-PROJECT/MODELLING/capstone/dbt_project.yml
+[0m20:09:56.639358 [info ] [MainThread]: adapter type: databricks
+[0m20:09:56.639519 [info ] [MainThread]: adapter version: 1.13.1
+[0m20:09:56.702383 [info ] [MainThread]: Configuration:
+[0m20:09:56.702710 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m20:09:56.702872 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m20:09:56.703016 [info ] [MainThread]: Required dependencies:
+[0m20:09:56.703531 [debug] [MainThread]: Executing "git --help"
+[0m20:09:56.776932 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir=<path>] [--work-tree=<path>] [--namespace=<name>]\n           [--super-prefix=<path>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone     Clone a repository into a new directory\n   init      Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add       Add file contents to the index\n   mv        Move or rename a file, a directory, or a symlink\n   restore   Restore working tree files\n   rm        Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect    Use binary search to find the commit that introduced a bug\n   diff      Show changes between commits, commit and working tree, etc\n   grep      Print lines matching a pattern\n   log       Show commit logs\n   show      Show various types of objects\n   status    Show the working tree status\n\ngrow, mark and tweak your common history\n   branch    List, create, or delete branches\n   commit    Record changes to the repository\n   merge     Join two or more development histories together\n   rebase    Reapply commits on top of another base tip\n   reset     Reset current HEAD to the specified state\n   switch    Switch branches\n   tag       Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch     Download objects and refs from another repository\n   pull      Fetch from and integrate with another repository or a local branch\n   push      Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m20:09:56.777592 [debug] [MainThread]: STDERR: "b''"
+[0m20:09:56.777790 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m20:09:56.777970 [info ] [MainThread]: Connection:
+[0m20:09:56.778175 [info ] [MainThread]:   host: dbc-fb0ebfe2-7c86.cloud.databricks.com
+[0m20:09:56.778321 [info ] [MainThread]:   http_path: /sql/1.0/warehouses/3c9539c924dc0a23
+[0m20:09:56.778452 [info ] [MainThread]:   catalog: 1
+[0m20:09:56.778578 [info ] [MainThread]:   schema: silver
+[0m20:09:56.778991 [info ] [MainThread]: Registered adapter: databricks=1.13.1
+[0m20:09:56.954017 [debug] [MainThread]: Databricks adapter: DatabricksDBTConnection(session-id=None, name=debug) - Creating connection
+[0m20:09:56.954535 [debug] [MainThread]: Acquiring new databricks connection 'debug'
+[0m20:09:57.569394 [info ] [MainThread]: Databricks adapter:   SPOG host (host_type='workspace'): no
+[0m20:09:57.569781 [info ] [MainThread]: Databricks adapter:   workspace_id (from ?o= in http_path): None
+[0m20:09:57.570008 [info ] [MainThread]: Databricks adapter:   databricks-sql-connector version: 4.9.0 (supported)
+[0m20:09:57.570210 [info ] [MainThread]: Databricks adapter:   databricks-sdk version: 0.157.0 (supported)
+[0m20:09:57.570465 [debug] [MainThread]: Using databricks connection "debug"
+[0m20:09:57.570657 [debug] [MainThread]: On debug: select 1 as id
+[0m20:09:57.570836 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m20:09:58.728013 [error] [MainThread]: databricks-sql-connector adapter: ThriftBackend.attempt_request: Exception: 
+[0m20:09:58.739516 [error] [MainThread]: Databricks adapter: Connection(session-id=Unknown) - Exception while trying to create connection: Error during request to server: : Credential was not sent or was of an unsupported type for this API.. 
+Error properties: attempt=1/30, bounded-retry-delay=None, elapsed-seconds=0.48676204681396484/900.0, error-message=: Credential was not sent or was of an unsupported type for this API., http-code=401, method=OpenSession, no-retry-reason=non-retryable error, original-exception=, query-id=None, session-id=None
+[0m20:09:58.740713 [debug] [MainThread]: Databricks adapter: Exception while trying to execute query
+select 1 as id
+: Database Error
+  Error during request to server: : Credential was not sent or was of an unsupported type for this API.. 
+[0m20:09:58.741035 [debug] [MainThread]: On debug: No close available on handle
+[0m20:09:58.741320 [info ] [MainThread]:   Connection test: [[31mERROR[0m]
+
+[0m20:09:58.741515 [info ] [MainThread]: [31m1 check failed:[0m
+[0m20:09:58.741681 [info ] [MainThread]: dbt was unable to connect to the specified database.
+The database returned the following error:
+
+  >Database Error
+  Database Error
+    Error during request to server: : Credential was not sent or was of an unsupported type for this API.. 
+
+Check your database credentials and try again. For more information, visit:
+https://docs.getdbt.com/docs/configure-your-profile
+
+
+[0m20:09:58.741942 [info ] [MainThread]: Your new dbt project "capstone" was created!
+Initialized new project in /Users/olaoyezainab/Desktop/CDE_Bootcamp/CAPSTONE-PROJECT/MODELLING/capstone/capstone
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m20:09:58.742207 [info ] [MainThread]: [31mYour profile may need adjustments. You can find the logs of `dbt debug` above[0m
+[0m20:09:58.742736 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 201.97818, "process_in_blocks": "0", "process_kernel_time": 1.029796, "process_mem_max_rss": "260538368", "process_out_blocks": "0", "process_user_time": 4.694511}
+[0m20:09:58.747326 [debug] [MainThread]: Command `dbt init` succeeded at 20:09:58.747099 after 201.98 seconds
+[0m20:09:58.747749 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107fc1940>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107fc19d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107fbe660>]}
+[0m20:09:58.748737 [debug] [MainThread]: Flushing usage events
+[0m20:09:59.156831 [debug] [MainThread]: An error was encountered while trying to flush usage events
