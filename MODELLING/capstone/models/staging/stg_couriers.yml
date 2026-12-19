@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: stg_couriers
+    columns:
+      - name: courier_id
+        data_tests: [unique, not_null]

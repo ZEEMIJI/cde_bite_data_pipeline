@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: "{{ target.database }}"
+    schema: bronze
+    tables:
+      - name: users
+      - name: restaurants
+      - name: couriers
+      - name: orders
+      - name: order_items
+      - name: payments
+      - name: courier_shift_incentives
+      - name: marketing_campaigns_promos
+      - name: restaurant_commission_contracts
+      - name: support_refunds_disputes
+      - name: app_events
+      - name: driver_gps_pings

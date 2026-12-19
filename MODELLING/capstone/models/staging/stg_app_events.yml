@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_app_events
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: event_name
+        data_tests: [not_null]
+      - name: event_timestamp
+        data_tests: [not_null]
+      - name: user_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_users')
+                field: user_id
+              config:
+                severity: warn
+      - name: restaurant_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_restaurants')
+                field: restaurant_id
+              config:
+                severity: warn

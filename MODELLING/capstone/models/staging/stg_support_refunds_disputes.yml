@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: stg_support_refunds_disputes
+    columns:
+      - name: ticket_id
+        data_tests: [unique, not_null]
+      - name: order_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['approved', 'pending']
+      - name: refund_amount
+        data_tests: [not_null]

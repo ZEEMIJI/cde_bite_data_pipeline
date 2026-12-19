@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  # ---------- dimensions ----------
+  - name: dim_users
+    columns:
+      - name: user_id
+        data_tests: [unique, not_null]
+
+  - name: dim_restaurants
+    columns:
+      - name: restaurant_id
+        data_tests: [unique, not_null]
+
+  - name: dim_couriers
+    columns:
+      - name: courier_id
+        data_tests: [unique, not_null]
+
+  - name: dim_campaigns
+    columns:
+      - name: campaign_promo_id
+        data_tests: [unique, not_null]
+      - name: promo_code
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+
+  - name: dim_commission_contracts
+    columns:
+      - name: contract_id
+        data_tests: [unique, not_null]
+      - name: restaurant_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_restaurants')
+                field: restaurant_id
+
+  - name: dim_courier_shift_incentives
+    columns:
+      - name: shift_id
+        data_tests: [unique, not_null]
+      - name: courier_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_couriers')
+                field: courier_id
+
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]

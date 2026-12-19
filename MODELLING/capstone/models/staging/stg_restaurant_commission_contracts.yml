@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_restaurant_commission_contracts
+    columns:
+      - name: contract_id
+        data_tests: [unique, not_null]
+      - name: restaurant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_restaurants')
+                field: restaurant_id
+      - name: commission_pct
+        data_tests: [not_null]
+      - name: effective_from
+        data_tests: [not_null]

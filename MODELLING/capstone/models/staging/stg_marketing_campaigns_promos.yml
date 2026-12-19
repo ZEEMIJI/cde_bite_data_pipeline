@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_marketing_campaigns_promos
+    columns:
+      - name: campaign_promo_id
+        data_tests: [unique, not_null]
+      - name: promo_code
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+      - name: start_date
+        data_tests: [not_null]
+      - name: discount_value
+        data_tests: [not_null]

@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_orders
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_users')
+                field: user_id
+      - name: restaurant_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_restaurants')
+                field: restaurant_id
+      - name: courier_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_couriers')
+                field: courier_id
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['placed', 'preparing', 'picked_up', 'delivered', 'cancelled']
+      - name: promo_code
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_marketing_campaigns_promos')
+                field: promo_code
+              config:
+                severity: warn

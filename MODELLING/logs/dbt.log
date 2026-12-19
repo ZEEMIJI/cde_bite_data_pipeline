@@ -88,3 +88,19 @@ Happy modeling!
 [0m20:09:58.747749 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107fc1940>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107fc19d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107fbe660>]}
 [0m20:09:58.748737 [debug] [MainThread]: Flushing usage events
 [0m20:09:59.156831 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m19:52:27.801486 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10443be60>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10708ba10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10724d6d0>]}
+
+
+============================== 19:52:27.805121 | 1934d344-9b72-4cf8-9406-d6656c937821 ==============================
+[0m19:52:27.805121 [info ] [MainThread]: Running with dbt=1.12.7
+[0m19:52:27.805486 [debug] [MainThread]: running dbt with arguments {'use_colors': 'True', 'introspect': 'True', 'warn_error': 'None', 'static_parser': 'True', 'debug': 'False', 'log_path': 'logs', 'version_check': 'True', 'log_format': 'default', 'write_json': 'True', 'empty': 'None', 'send_anonymous_usage_stats': 'True', 'hints_enabled': 'True', 'printer_width': '80', 'indirect_selection': 'eager', 'profiles_dir': '/Users/olaoyezainab/.dbt', 'use_experimental_parser': 'False', 'log_cache_events': 'False', 'target_path': 'None', 'invocation_command': 'dbt test', 'maximum_seed_size_mib': '1', 'quiet': 'False', 'no_print': 'None', 'fail_fast': 'False', 'cache_selected_only': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'partial_parse': 'True'}
+[0m19:52:27.805866 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path /Users/olaoyezainab/Desktop/CDE_Bootcamp/CAPSTONE-PROJECT/MODELLING/dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m19:52:27.806206 [debug] [MainThread]: Resource report: {"command_name": "test", "command_success": false, "command_wall_clock_time": 0.064316586, "process_in_blocks": "0", "process_kernel_time": 0.154067, "process_mem_max_rss": "112656384", "process_out_blocks": "0", "process_user_time": 0.711792}
+[0m19:52:27.806496 [debug] [MainThread]: Command `dbt test` failed at 19:52:27.806446 after 0.06 seconds
+[0m19:52:27.806700 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10724d9a0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10724f2f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10724d4f0>]}
+[0m19:52:27.806871 [debug] [MainThread]: Flushing usage events
+[0m19:52:28.281361 [debug] [MainThread]: An error was encountered while trying to flush usage events
