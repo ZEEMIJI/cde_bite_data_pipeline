@@ -1,9 +1,10 @@
 import os
 
 from databricks import sql
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 
-load_dotenv()
+environment = os.getenv("ENVIRONMENT", "dev")
+load_dotenv(find_dotenv(f".env.{environment}"))
 
 CATALOG = "cde_bite"
 SCHEMA = "bronze"

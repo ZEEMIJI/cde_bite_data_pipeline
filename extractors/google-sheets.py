@@ -4,11 +4,12 @@ from datetime import datetime, timezone
 
 import gspread
 import pandas as pd
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 
 from write_to_s3 import write_raw
 
-load_dotenv()
+environment = os.getenv("ENVIRONMENT", "dev")
+load_dotenv(find_dotenv(f".env.{environment}"))
 
 SERVICE_ACCOUNT_FILE = os.environ["GOOGLE_SERVICE_ACCOUNT_FILE"]
 

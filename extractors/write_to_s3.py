@@ -1,8 +1,9 @@
 import os
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 import awswrangler as wr
 
-load_dotenv()
+environment = os.getenv("ENVIRONMENT", "dev")
+load_dotenv(find_dotenv(f".env.{environment}"))
 
 BUCKET = os.environ["RAW_BUCKET"]
 

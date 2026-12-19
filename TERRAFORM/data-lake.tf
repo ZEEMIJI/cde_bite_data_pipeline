@@ -15,3 +15,20 @@ resource "aws_s3_bucket_versioning" "cdebite_bucket" {
   }
 }
 
+resource "aws_s3_bucket" "cdebite_raw_prod" {
+  bucket = "cdebite-raw-prod-zainabolaoye"
+
+  tags = {
+    Team        = "Data Team"
+    Environment = "Prod"
+  }
+}
+
+resource "aws_s3_bucket_versioning" "cdebite_bucket_prod" {
+  bucket = aws_s3_bucket.cdebite_raw_prod.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
