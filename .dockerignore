@@ -1,0 +1,12 @@
+.git
+.env*
+**/secrets/
+**/.venv*
+.terraform
+*.tfstate*
+airflow/logs
+**/__pycache__
+**/target
+MODELLING/capstone/profiles.yml
+MODELLING/capstone/logs
+MODELLING/capstone/.user.yml
