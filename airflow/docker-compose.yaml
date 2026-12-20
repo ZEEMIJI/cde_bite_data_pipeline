@@ -54,10 +54,10 @@ x-airflow-common:
     context: ..
     dockerfile: airflow/Dockerfile
   env_file:
-    - ../.env.dev
+    - ../.env.prod
   environment:
     &airflow-common-env
-    ENVIRONMENT: dev
+    ENVIRONMENT: prod
     DBT_PROFILES_DIR: /opt/airflow/dbt_profiles
     GOOGLE_SERVICE_ACCOUNT_FILE: /opt/airflow/secrets/google-key.json
     AIRFLOW__CORE__EXECUTOR: CeleryExecutor
