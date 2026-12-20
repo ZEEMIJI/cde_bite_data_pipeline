@@ -7,10 +7,9 @@ jobs:
     lint:
         runs-on: ubuntu-latest
         steps:
-            - name: GEt the code
+            - name: Get the code
               uses: actions/checkout@v4
 
             - name: Say hello
-              run: echo"CI is running"
+              run: echo "CI is running"
 
-              
