@@ -1,5 +1,13 @@
 FROM apache/airflow:3.4.1
-ADD requirements.txt .
-RUN pip install apache-airflow==${AIRFLOW_VERSION} -r requirements.txt
+
+COPY airflow/requirements.txt /requirements.txt
+RUN pip install --no-cache-dir apache-airflow==${AIRFLOW_VERSION} -r /requirements.txt
+
 RUN python -m venv /home/airflow/.venv-dbt \
     && /home/airflow/.venv-dbt/bin/pip install --no-cache-dir dbt-databricks
+
+COPY --chown=airflow extractors /opt/airflow/project/extractors
+COPY --chown=airflow load /opt/airflow/project/load
+COPY --chown=airflow MODELLING/capstone /opt/airflow/project/dbt
+COPY --chown=airflow airflow/dags /opt/airflow/dags
+COPY --chown=airflow airflow/dbt_profiles /opt/airflow/dbt_profiles
