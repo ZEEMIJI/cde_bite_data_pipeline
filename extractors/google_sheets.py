@@ -1,12 +1,11 @@
 import os
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import gspread
 import pandas as pd
-from dotenv import load_dotenv, find_dotenv
-
-from state import write_latest_fingerprint, make_fingerprint
+from dotenv import find_dotenv, load_dotenv
+from state import make_fingerprint, write_latest_fingerprint
 from write_to_s3 import write_raw
 
 environment = os.getenv("ENVIRONMENT", "dev")
@@ -47,7 +46,7 @@ def extract_sheet(client, table_name, sheet_title):
     sheet_data = pd.DataFrame(data_rows, columns=column_names)
 
     # these columns tell us where each row came from and when it was loaded
-    sheet_data["_loaded_at"] = datetime.now(timezone.utc)
+    sheet_data["_loaded_at"] = datetime.now(UTC)
     sheet_data["_source_system"] = "google_sheets"
     sheet_data["_source_object"] = table_name
     return sheet_data
@@ -55,7 +54,7 @@ def extract_sheet(client, table_name, sheet_title):
 
 def extract_gsheets(run_date=None):
     # run_date is today (UTC) unless you pass one in to rerun a day
-    run_date = run_date or datetime.now(timezone.utc).date().isoformat()
+    run_date = run_date or datetime.now(UTC).date().isoformat()
 
     client = gspread.service_account(filename=SERVICE_ACCOUNT_FILE)
 

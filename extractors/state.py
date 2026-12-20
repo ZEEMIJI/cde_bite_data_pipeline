@@ -1,9 +1,8 @@
 import json
-import pandas as pd
 
 import boto3
+import pandas as pd
 from botocore.exceptions import ClientError
-
 from write_to_s3 import BUCKET
 
 s3_client = boto3.client("s3", region_name="eu-central-1")
