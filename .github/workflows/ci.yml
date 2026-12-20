@@ -1,0 +1,14 @@
+name: CI
+
+on:
+    pull_request:
+
+jobs:
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+            - name: GEt the code
+              uses: actions/checkout@v4
+
+            - name: Say hello
+              run: echo"CI is running"
