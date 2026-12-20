@@ -105,3 +105,4 @@ def mark_all_as_loaded():
             Key=fingerprint_key(source_name),
             Body=json.dumps(fingerprints),
         )
+
