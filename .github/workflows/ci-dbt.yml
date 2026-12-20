@@ -1,0 +1,23 @@
+name: CI dbt
+
+on:
+  pull_request:
+
+jobs:
+  dbt-parse:
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_HOST: dummy.example.com
+      DATABRICKS_HTTP_PATH: /sql/dummy
+      DATABRICKS_TOKEN: dummy
+      DATABRICKS_CATALOG: cde_bite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dbt
+        run: pip install dbt-databricks
+      - name: Parse the project
+        run: dbt parse --profiles-dir ../../airflow/dbt_profiles
+        working-directory: MODELLING/capstone

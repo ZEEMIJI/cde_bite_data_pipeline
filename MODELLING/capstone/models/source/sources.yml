@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: bronze
-    database: "{{ target.database }}"
+    database: "{{ env_var('DATABRICKS_CATALOG', 'cde_bite') }}"
     schema: bronze
     tables:
       - name: users
