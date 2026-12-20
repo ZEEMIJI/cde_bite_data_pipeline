@@ -2,9 +2,9 @@ import subprocess
 import sys
 from datetime import datetime, timedelta
 
-from airflow.sdk import DAG
 from airflow.providers.standard.operators.bash import BashOperator
 from airflow.providers.standard.operators.python import BranchPythonOperator
+from airflow.sdk import DAG
 
 PROJECT_DIR = "/opt/airflow/project"
 DBT_BIN = "/home/airflow/.venv-dbt/bin/dbt"

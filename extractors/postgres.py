@@ -1,11 +1,10 @@
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pandas as pd
 import psycopg2
-
 from ssm_params import get_parameters
-from state import read_state, write_state, write_latest_fingerprint, make_fingerprint
+from state import make_fingerprint, read_state, write_latest_fingerprint, write_state
 from write_to_s3 import write_raw
 
 # Process for this file:
@@ -51,7 +50,7 @@ def extract_table(conn, table_name, watermark_column=None, extract_from=None):
         table_data = pd.read_sql(query, conn, params=(extract_from.to_pydatetime(),))
 
     # these columns tell us where each row came from and when it was loaded
-    table_data["_loaded_at"] = datetime.now(timezone.utc)
+    table_data["_loaded_at"] = datetime.now(UTC)
     table_data["_source_system"] = "supabase_postgres"
     table_data["_source_object"] = table_name
     return table_data
@@ -125,7 +124,7 @@ def load_incremental_table(conn, table_name, watermark_column, run_date):
 
 def extract_postgres(run_date=None):
     # run_date is today (UTC) unless you pass one in to rerun or backfill a day
-    run_date = run_date or datetime.now(timezone.utc).date().isoformat()
+    run_date = run_date or datetime.now(UTC).date().isoformat()
 
     credentials = json.loads(get_parameters("/production/supabase/database/credentials"))
     conn = connect_postgres(

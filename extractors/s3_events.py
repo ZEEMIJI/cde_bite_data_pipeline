@@ -3,8 +3,7 @@ from datetime import date, timedelta
 
 import boto3
 import pandas as pd
-
-from state import write_latest_fingerprint, make_fingerprint
+from state import make_fingerprint, write_latest_fingerprint
 from write_to_s3 import BUCKET
 
 SOURCE_BUCKET = "cde-capstone-project"

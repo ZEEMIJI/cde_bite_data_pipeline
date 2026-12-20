@@ -1,6 +1,7 @@
 import os
-from dotenv import load_dotenv, find_dotenv
+
 import awswrangler as wr
+from dotenv import find_dotenv, load_dotenv
 
 environment = os.getenv("ENVIRONMENT", "dev")
 load_dotenv(find_dotenv(f".env.{environment}"))

@@ -1,9 +1,9 @@
 import io
 import os
-from dotenv import load_dotenv
+
 import boto3
 from databricks.sdk import WorkspaceClient
-from dotenv import load_dotenv, find_dotenv
+from dotenv import find_dotenv, load_dotenv
 
 environment = os.getenv("ENVIRONMENT", "dev")
 load_dotenv(find_dotenv(f".env.{environment}"))

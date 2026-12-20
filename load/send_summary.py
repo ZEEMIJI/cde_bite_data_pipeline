@@ -1,10 +1,10 @@
 import argparse
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import requests
 from databricks import sql
-from dotenv import load_dotenv, find_dotenv
+from dotenv import find_dotenv, load_dotenv
 
 environment = os.getenv("ENVIRONMENT", "dev")
 load_dotenv(find_dotenv(f".env.{environment}"))
@@ -33,7 +33,7 @@ def count_rows(cursor, table_name, where_clause=""):
 
 
 def build_summary(cursor):
-    run_date = datetime.now(timezone.utc).date()
+    run_date = datetime.now(UTC).date()
     lines = []
 
     lines.append("Bronze rows loaded today:")
@@ -89,9 +89,8 @@ def main():
             server_hostname=os.environ["DATABRICKS_HOST"],
             http_path=os.environ["DATABRICKS_HTTP_PATH"],
             access_token=os.environ["DATABRICKS_TOKEN"],
-        ) as connection:
-            with connection.cursor() as cursor:
-                body = build_summary(cursor)
+        ) as connection, connection.cursor() as cursor:
+            body = build_summary(cursor)
     except Exception as error:
         body = f"Row counts unavailable: {str(error)[:200]}"
 
