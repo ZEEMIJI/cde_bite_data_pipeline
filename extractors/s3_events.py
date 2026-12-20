@@ -2,10 +2,19 @@ import re
 from datetime import date, timedelta
 
 import boto3
+import pandas as pd
 
+from state import write_latest_fingerprint, make_fingerprint
 from write_to_s3 import BUCKET
 
 SOURCE_BUCKET = "cde-capstone-project"
+
+# Process for this file:
+# 1. list the files in the source bucket and the files I already copied
+# 2. work out the copy window: newest date I have, minus the lookback
+# 3. copy every source file inside that window
+# 4. save a fingerprint of ALL the source files (name + size), so the pipeline
+#    can tell if a new or changed file showed up anywhere in the source
 
 # table name -> folder in the source bucket
 SOURCE_TABLES = {
@@ -13,20 +22,21 @@ SOURCE_TABLES = {
     "driver_gps_pings": "cdebite/driver_gps_pings/",
 }
 
-# start copying this many days before the newest partition i already have
+# start copying this many days before the newest partition I already have
 LOOKBACK_DAYS = 3
 
 s3_client = boto3.client("s3", region_name="eu-central-1")
 
 
 def list_keys(bucket, prefix):
-    # every file path under this prefix (only the ones inside a year=/month=/day= folder)
-    keys = []
+    # every file under this prefix (only inside a year=/month=/day= folder)
+    # returns {file path: file size in bytes}
+    keys = {}
     paginator = s3_client.get_paginator("list_objects_v2")
     for page in paginator.paginate(Bucket=bucket, Prefix=prefix):
         for item in page.get("Contents", []):
             if "year=" in item["Key"]:
-                keys.append(item["Key"])
+                keys[item["Key"]] = item["Size"]
     return keys
 
 
@@ -42,8 +52,8 @@ def copy_table(table_name, source_prefix):
     source_keys = list_keys(SOURCE_BUCKET, source_prefix)
     my_keys = list_keys(BUCKET, destination_prefix)
 
-    # newest date i already have, minus the lookback
-    # if i have nothing yet, copy_from_date stays None and everything gets copied
+    # newest date I already have, minus the lookback
+    # nothing copied yet means copy_from_date stays None and everything is copied
     copy_from_date = None
     if my_keys:
         newest_date = max(get_partition_date(key) for key in my_keys)
@@ -61,6 +71,17 @@ def copy_table(table_name, source_prefix):
             Key=destination_key,
         )
         files_copied += 1
+
+    # the fingerprint covers every file in the source (path and size), not just
+    # the copy window, so it only changes when a file is added or changed
+    # saved after the copy worked
+    all_source_files = pd.DataFrame(
+        list(source_keys.items()), columns=["file_path", "file_size"]
+    )
+    write_latest_fingerprint(
+        source_name=f"s3_events/{table_name}",
+        latest_fingerprint=make_fingerprint(table_data=all_source_files),
+    )
 
     print(f"{table_name}: {files_copied} files copied")
 

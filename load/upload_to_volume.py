@@ -10,7 +10,8 @@ load_dotenv(find_dotenv(f".env.{environment}"))
 
 BUCKET = os.environ["RAW_BUCKET"]
 
-VOLUME_PATH = "/Volumes/cde_bite/bronze/raw_landing"
+CATALOG = os.environ["DATABRICKS_CATALOG"]
+VOLUME_PATH = f"/Volumes/{CATALOG}/bronze/raw_landing"
 RAW_PREFIX = "raw/"
 
 s3_client = boto3.client("s3", region_name="eu-central-1")

@@ -6,9 +6,9 @@ from dotenv import load_dotenv, find_dotenv
 environment = os.getenv("ENVIRONMENT", "dev")
 load_dotenv(find_dotenv(f".env.{environment}"))
 
-CATALOG = "cde_bite"
-SCHEMA = "bronze"
-VOLUME_PATH = "/Volumes/cde_bite/bronze/raw_landing"
+CATALOG = os.environ["DATABRICKS_CATALOG"]
+SCHEMA = 'bronze'
+VOLUME_PATH = f"/Volumes/{CATALOG}/{SCHEMA}/raw_landing"
 
 # (source folder, table name)
 TABLES = [

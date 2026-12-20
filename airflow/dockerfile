@@ -1,0 +1,5 @@
+FROM apache/airflow:3.4.1
+ADD requirements.txt .
+RUN pip install apache-airflow==${AIRFLOW_VERSION} -r requirements.txt
+RUN python -m venv /home/airflow/.venv-dbt \
+    && /home/airflow/.venv-dbt/bin/pip install --no-cache-dir dbt-databricks

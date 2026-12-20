@@ -1,0 +1,8 @@
+boto3
+awswrangler
+psycopg2-binary
+pandas
+gspread
+python-dotenv
+databricks-sql-connector
+databricks-sdk
