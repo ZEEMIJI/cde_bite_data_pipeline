@@ -31,6 +31,7 @@ def write_state(table_name, watermark, previous_watermark, run_date):
     }
     s3_client.put_object(Bucket=BUCKET, Key=state_key(table_name), Body=json.dumps(state))
 
+
 METADATA_COLUMNS = ["_loaded_at", "_source_system", "_source_object"]
 
 
@@ -68,6 +69,7 @@ def write_latest_fingerprint(source_name, latest_fingerprint):
         Body=json.dumps(fingerprints),
     )
 
+
 FINGERPRINT_FOLDER = "state/fingerprints/"
 
 
@@ -104,4 +106,3 @@ def mark_all_as_loaded():
             Key=fingerprint_key(source_name),
             Body=json.dumps(fingerprints),
         )
-
