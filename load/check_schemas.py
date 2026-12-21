@@ -28,4 +28,3 @@ def check_schemas(prefix):
         for columns, files in schemas.items():
             print(f"  {len(files)} files, e.g. {files[0]}")
             print(f"  columns: {columns}")
-

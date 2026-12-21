@@ -16,6 +16,7 @@ RAW_PREFIX = "raw/"
 
 s3_client = boto3.client("s3", region_name="eu-central-1")
 
+
 def list_raw_keys():
     # every parquet file under my raw/ in my bucket (state/ is left out)
     keys = []
@@ -25,6 +26,7 @@ def list_raw_keys():
             if item["Key"].endswith(".parquet"):
                 keys.append(item["Key"])
     return keys
+
 
 def upload_to_volume():
     workspace = WorkspaceClient(
